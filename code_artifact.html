@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黃金蛋捲 | 每日新鮮焗製．香脆鬆化</title>
+    <!-- 引入 Tailwind CSS 以快速建構響應式與美觀的介面 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts (Noto Sans TC) 確保繁體中文清晰易讀 -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 自訂 Tailwind 品牌色票 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#fffbeb',  // 極淺奶油白
+                            100: '#fef3c7', // 淺蛋黃色
+                            400: '#fbbf24', // 明亮金黃
+                            500: '#f59e0b', // 品牌主色：黃金色
+                            600: '#d97706', // 深金棕色
+                            800: '#92400e', // 烘焙深啡色
+                            900: '#78350f', // 濃郁朱古力啡
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 平滑捲動效果 */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* 自訂漸層背景 */
+        .hero-gradient {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 50%, #fde68a 100%);
+        }
+    </style>
+</head>
+<body class="bg-brand-50 text-stone-800 antialiased selection:bg-brand-400 selection:text-white">
+
+    <!-- 導覽列 (固定在頂部，方便手機瀏覽) -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md shadow-sm border-b border-brand-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- 品牌 Logo / 名稱 -->
+                <a href="#" class="flex items-center space-x-2">
+                    <span class="text-2xl">🥐</span>
+                    <span class="text-xl font-black tracking-wider text-brand-800">黃金蛋捲</span>
+                </a>
+                <!-- 桌面版導覽連結 -->
+                <div class="hidden md:flex space-x-8 font-medium text-stone-600">
+                    <a href="#products" class="hover:text-brand-600 transition">產品介紹</a>
+                    <a href="#features" class="hover:text-brand-600 transition">品牌特點</a>
+                    <a href="#video" class="hover:text-brand-600 transition">製作短片</a>
+                    <a href="#price" class="hover:text-brand-600 transition">禮盒價錢</a>
+                </div>
+                <!-- 手機版/通用快捷按鈕 -->
+                <a href="#price" class="bg-brand-500 hover:bg-brand-600 text-white text-sm font-bold px-4 py-2 rounded-full shadow-md transition active:scale-95">
+                    立即選購
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. 頁首：品牌名稱和一句宣傳標語 + 5. 宣傳圖位置 -->
+    <header class="hero-gradient pt-12 pb-16 px-4 sm:px-6 lg:px-8 border-b border-brand-200">
+        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+            <!-- 文字區塊 -->
+            <div class="text-center md:text-left space-y-5">
+                <div class="inline-block bg-brand-100 text-brand-800 text-xs sm:text-sm font-bold px-3 py-1 rounded-full border border-brand-300">
+                    ✨ 上班一族 ‧ 學生 ‧ 大眾市民首選
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-black text-brand-900 tracking-tight leading-tight">
+                    黃金蛋捲
+                </h1>
+                <p class="text-xl sm:text-2xl font-bold text-brand-600">
+                    「每一口都是金黃酥脆，喚醒你的味蕾記憶！」
+                </p>
+                <p class="text-stone-600 text-base sm:text-lg leading-relaxed max-w-md mx-auto md:mx-0">
+                    無論是返工提神、溫書小食，還是與家人朋友分享，每日新鮮焗製的黃金蛋捲，都是你最溫暖的美味夥伴。
+                </p>
+                <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                    <a href="#products" class="bg-brand-600 hover:bg-brand-800 text-white font-bold py-3 px-8 rounded-full shadow-lg transition text-center">
+                        探索四款口味
+                    </a>
+                    <a href="#price" class="bg-white hover:bg-brand-50 text-brand-800 border-2 border-brand-500 font-bold py-3 px-8 rounded-full transition text-center">
+                        查看禮盒優惠
+                    </a>
+                </div>
+            </div>
+
+            <!-- 宣傳圖位置 (Banner Placeholder) -->
+            <div class="relative w-full">
+                <div class="bg-white p-2 sm:p-3 rounded-3xl shadow-xl rotate-1 hover:rotate-0 transition duration-300">
+                    <!-- 請將 src 替換為真實的宣傳圖片網址 -->
+                    <img 
+                        src="https://placehold.co/800x600/f59e0b/ffffff?text=黃金蛋捲+主視覺宣傳圖" 
+                        alt="黃金蛋捲宣傳圖" 
+                        class="w-full h-auto rounded-2xl object-cover aspect-[4/3]"
+                        onerror="this.src='https://placehold.co/800x600/d97706/ffffff?text=圖片載入失敗'"
+                    >
+                </div>
+                <!-- 裝飾性標籤 -->
+                <div class="absolute -bottom-4 -left-2 sm:left-4 bg-brand-900 text-brand-100 px-4 py-2 rounded-xl shadow-lg font-bold text-sm flex items-center gap-2">
+                    <span>🔥</span> 每日新鮮出爐
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-20">
+
+        <!-- 2. 產品介紹 (四大口味) -->
+        <section id="products" class="scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-900 mb-3">四款經典口味</h2>
+                <div class="w-16 h-1.5 bg-brand-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-stone-600 text-base sm:text-lg">嚴選優質食材，打造四種截然不同的味覺享受，總有一款合你心意。</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 口味 1：原味 -->
+                <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-brand-100 flex flex-col">
+                    <div class="h-44 overflow-hidden bg-amber-100">
+                        <img src="https://placehold.co/400x300/fbbf24/78350f?text=原味蛋捲" alt="原味蛋捲" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-brand-900">原味蛋捲</h3>
+                            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">人氣必試</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            最純粹的蛋香與牛油香完美融合，入口即化、層次分明，令人一試難忘的經典風味。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 口味 2：朱古力 -->
+                <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-brand-100 flex flex-col">
+                    <div class="h-44 overflow-hidden bg-stone-800">
+                        <img src="https://placehold.co/400x300/5c3a21/fef3c7?text=朱古力蛋捲" alt="朱古力蛋捲" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-brand-900">朱古力蛋捲</h3>
+                            <span class="text-xs font-bold bg-stone-200 text-stone-800 px-2.5 py-1 rounded-full">香濃醇厚</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            採用高純度可可粉調配，微苦帶甜不膩口，學生溫書與下午茶的絕佳能量補充。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 口味 3：抹茶 -->
+                <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-brand-100 flex flex-col">
+                    <div class="h-44 overflow-hidden bg-green-100">
+                        <img src="https://placehold.co/400x300/4d7c0f/ffffff?text=抹茶蛋捲" alt="抹茶蛋捲" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-brand-900">抹茶蛋捲</h3>
+                            <span class="text-xs font-bold bg-green-100 text-green-800 px-2.5 py-1 rounded-full">清新甘甜</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            嚴選宇治抹茶粉，茶香幽雅回甘，完美平衡蛋捲的香甜，每一口都充滿日式風情。
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 口味 4：咖啡 -->
+                <article class="bg-white rounded-2xl shadow-md hover:shadow-xl transition overflow-hidden border border-brand-100 flex flex-col">
+                    <div class="h-44 overflow-hidden bg-amber-900">
+                        <img src="https://placehold.co/400x300/78350f/fde68a?text=咖啡蛋捲" alt="咖啡蛋捲" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex justify-between items-center mb-2">
+                            <h3 class="text-xl font-bold text-brand-900">咖啡蛋捲</h3>
+                            <span class="text-xs font-bold bg-amber-100 text-brand-900 px-2.5 py-1 rounded-full">提神推薦</span>
+                        </div>
+                        <p class="text-stone-600 text-sm leading-relaxed">
+                            注入香濃烘焙咖啡精華，打開包裝即撲鼻而來，專為上班一族打造的提神小點心。
+                        </p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- 3. 產品特點 -->
+        <section id="features" class="scroll-mt-20 bg-white rounded-3xl p-8 sm:p-12 shadow-lg border border-brand-100">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-900 mb-3">為何選擇黃金蛋捲？</h2>
+                <div class="w-16 h-1.5 bg-brand-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- 特點 1 -->
+                <div class="text-center p-4 rounded-2xl hover:bg-brand-50 transition">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
+                        🔥
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">新鮮焗製</h3>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        堅持每日新鮮烘焙，嚴格控制火候與時間，鎖住最鬆化酥脆的黃金口感，絕不隔夜存放。
+                    </p>
+                </div>
+
+                <!-- 特點 2 -->
+                <div class="text-center p-4 rounded-2xl hover:bg-brand-50 transition">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
+                        🥚
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">真材實料</h3>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        選用優質新鮮雞蛋、進口牛油及天然麵粉，絕不添加人工色素及防腐劑，食得安心又健康。
+                    </p>
+                </div>
+
+                <!-- 特點 3 -->
+                <div class="text-center p-4 rounded-2xl hover:bg-brand-50 transition">
+                    <div class="w-16 h-16 bg-brand-100 text-brand-600 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-4 shadow-sm">
+                        📦
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-900 mb-2">獨立包裝</h3>
+                    <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+                        貼心獨立小包裝設計，乾淨衛生又防潮，方便放進手袋或書包，隨時隨地與人分享。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. 短片位置 (Video Section) -->
+        <section id="video" class="scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <h2 class="text-2xl sm:text-3xl font-black text-brand-900 mb-3">品牌宣傳短片</h2>
+                <div class="w-16 h-1.5 bg-brand-500 mx-auto rounded-full mb-4"></div>
+                <p class="text-stone-600 text-base sm:text-lg">點擊觀看黃金蛋捲的製作過程，感受那份令人心動的酥脆聲音！</p>
+            </div>
+
+            <!-- 16:9 響應式短片容器 -->
+            <div class="max-w-3xl mx-auto bg-brand-900 rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-video relative group cursor-pointer" onclick="openMessage('提示：這裡是短片預留位置，可嵌入 YouTube 或 MP4 影片！')">
+                <!-- 預覽縮圖背景 -->
+                <img src="https://placehold.co/1280x720/78350f/fef3c7?text=品牌宣傳短片預留位置" alt="短片封面" class="w-full h-full object-cover opacity-80 group-hover:opacity-60 transition duration-300">
+                <!-- 播放按鈕圖示 -->
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-white">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 bg-brand-500/90 rounded-full flex items-center justify-center shadow-lg group-hover:scale-110 transition duration-300 mb-3">
+                        <svg class="w-8 h-8 sm:w-10 sm:h-10 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8 5v14l11-7z"/>
+                        </svg>
+                    </div>
+                    <span class="font-bold text-sm sm:text-base tracking-wide bg-black/40 px-4 py-1 rounded-full">點擊播放短片 (16:9 比例)</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. 價錢 (Pricing Section) -->
+        <section id="price" class="scroll-mt-20">
+            <div class="bg-gradient-to-br from-brand-500 to-brand-600 rounded-3xl p-8 sm:p-12 text-white shadow-xl max-w-3xl mx-auto text-center relative overflow-hidden">
+                <!-- 背景裝飾圓圈 -->
+                <div class="absolute top-0 right-0 -mr-16 -mt-16 w-48 h-48 rounded-full bg-white/10"></div>
+                <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-36 h-36 rounded-full bg-white/10"></div>
+
+                <div class="relative z-10 space-y-6">
+                    <span class="inline-block bg-white/20 text-white text-sm font-bold px-4 py-1.5 rounded-full backdrop-blur-sm">
+                        🎁 精裝雜錦禮盒 / 單一口味裝
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-black">黃金蛋捲 尊享價</h2>
+                    
+                    <!-- 價錢顯示 -->
+                    <div class="flex items-baseline justify-center gap-1 my-4">
+                        <span class="text-2xl sm:text-3xl font-bold">HK$</span>
+                        <span class="text-6xl sm:text-7xl font-black tracking-tight">180</span>
+                        <span class="text-lg sm:text-xl font-medium opacity-90">/ 盒</span>
+                    </div>
+
+                    <p class="text-brand-50 text-base sm:text-lg max-w-md mx-auto">
+                        每盒內含獨立包裝蛋捲，保留最佳香脆口感，送禮自用兩相宜。
+                    </p>
+
+                    <div class="pt-4">
+                        <button onclick="openMessage('感謝您的關注！此網頁屬課業模擬，無法進行真實交易。')" class="bg-white text-brand-700 hover:bg-brand-50 font-black text-lg py-4 px-10 rounded-full shadow-lg transition transform active:scale-95 w-full sm:w-auto">
+                            立即訂購
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 7. 頁尾 (必須清楚列明課業模擬聲明) -->
+    <footer class="bg-brand-900 text-brand-100 py-10 px-4 text-center border-t-4 border-brand-500">
+        <div class="max-w-4xl mx-auto space-y-4">
+            <div class="text-2xl font-black tracking-wider text-white flex items-center justify-center gap-2">
+                <span>🥐</span> 黃金蛋捲
+            </div>
+            <p class="text-sm text-brand-200/80">
+                © 2026 黃金蛋捲 版權所有
+            </p>
+            <!-- 強調的課業模擬聲明 -->
+            <div class="pt-4">
+                <p class="inline-block bg-brand-800/80 border border-brand-500/50 text-amber-300 font-bold text-sm sm:text-base px-6 py-3 rounded-xl shadow-inner">
+                    此網頁屬課業模擬，而非真實產品
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 自訂訊息提示框 (取代 alert) -->
+    <div id="customModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4 transform transition-all">
+            <div class="text-4xl">ℹ️</div>
+            <p id="modalText" class="text-stone-700 font-medium text-base leading-relaxed"></p>
+            <button onclick="closeMessage()" class="bg-brand-500 hover:bg-brand-600 text-white font-bold py-2.5 px-8 rounded-full transition w-full">
+                知道了
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 顯示自訂訊息框
+        function openMessage(text) {
+            document.getElementById('modalText').textContent = text;
+            const modal = document.getElementById('customModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        // 關閉自訂訊息框
+        function closeMessage() {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
